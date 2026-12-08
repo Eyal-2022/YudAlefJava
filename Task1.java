@@ -1,3 +1,4 @@
+// מחלקה של תלמיד
 public class Student
 {
     private String name;
@@ -34,7 +35,7 @@ public class Student
         this.experience = experience;
     }
 }
-
+//מחלקה של כיתה
 public class Team {
     private String name;// שם הקבוצה
     private Student[] students;// קבוצת הסטודנטים
@@ -102,8 +103,17 @@ public class Team {
            withOutExp++;
         return (withExp > withOutExp);
     }
+    public boolean addStudent(Student s) // מוסיפה תלמיד לקבוצה אם ניתן, מעדכנת את count ומחזירה true. אחרת מחזירה false
+    {
+        if (this.canJoin(s)) {
+            this.students[this.count] = s;
+            this.count++;
+            return true;
+        }
+        return false;
+    }
 }
-
+// מחלקה של טסטר
 public class Test1
 {
     public static void main(String[] args)
@@ -129,14 +139,17 @@ public class Test1
         s5 = t2.getStudents()[1];
         s5.setGrade(12);
         s1 = null;
-        System.out.println(s4.getGrade()); //11
-        System.out.println(t1.getName());  //Gama
-        System.out.println(t3.getCount());  //3
-        System.out.println(t1.total(true));  //3
-        System.out.println(t2.total(false));  //0
-        System.out.println(t2.getStudents()[1].getGrade()); //12
-        System.out.println(t1.getStudents()[0] ==t2.getStudents()[0]);  //true
-        System.out.println(commonGrade(t1,t2,10));  //false
+        System.out.println(s4.getGrade()); // 11
+        System.out.println(t1.getName());  // Gama
+        System.out.println(t3.getCount()); // 3
+        System.out.println(t1.total(true));  // 3
+        System.out.println(t2.total(false));  // 0
+        System.out.println(t2.getStudents()[1].getGrade());  // 12
+        System.out.println(t1.getStudents()[0] ==t2.getStudents()[0]); // true
+        System.out.println(commonGrade(t1,t2,10)); //  false
+        printExperienceNames(t1);
+        t1.addStudent(s2);
+        printExperienceNames(t1);
     }
     public static boolean commonGrade(Team t1, Team t2, int grade) {
         int count1 = 0;
@@ -154,7 +167,18 @@ public class Test1
                 count2++;
             }
         }
-           return (count1 == count2) && (count1 >= 1);
+
+        return (count1 == count2) && (count1 >= 1);
+    }
+    public static void printExperienceNames(Team t) // תדפיס את שמותיהם של כל התלמידים בקבוצה שיש להם ניסיון קודם בתחום הרובוטיקה
+    {
+        Student[] arr = t.getStudents();
+        for (int i = 0; i < t.getCount(); i++) {
+            if (arr[i].getExperience())
+            {
+                System.out.println(arr[i].getName());
+            }
+        }
     }
 }
 
