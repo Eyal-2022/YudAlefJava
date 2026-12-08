@@ -103,3 +103,58 @@ public class Team {
         return (withExp > withOutExp);
     }
 }
+
+public class Test1
+{
+    public static void main(String[] args)
+    {
+        Student s1 = new Student("Dana", 10, true);
+        Student s2 = new Student("Ron", 11, false);
+        Student s3 = new Student("Noa", 12, true);
+        Student s4 = s1;
+        Student s5 = null;
+        Team t1 = new Team("Alpha");
+        Team t2 = new Team("Beta");
+        Team t3 = t1;
+        t1.getStudents()[0] = s1;
+        t1.getStudents()[1] = s2;
+        t1.getStudents()[2] = s3;
+        t1.setCount(3);
+        t2.getStudents()[0] = s4;
+        t2.getStudents()[1] = new Student("Gal", 11, true);
+        t2.setCount(2);
+        s4.setGrade(11);
+        s2.setExperience(true);
+        t3.setName("Gamma");
+        s5 = t2.getStudents()[1];
+        s5.setGrade(12);
+        s1 = null;
+        System.out.println(s4.getGrade()); //11
+        System.out.println(t1.getName());  //Gama
+        System.out.println(t3.getCount());  //3
+        System.out.println(t1.total(true));  //3
+        System.out.println(t2.total(false));  //0
+        System.out.println(t2.getStudents()[1].getGrade()); //12
+        System.out.println(t1.getStudents()[0] ==t2.getStudents()[0]);  //true
+        System.out.println(commonGrade(t1,t2,10));  //false
+    }
+    public static boolean commonGrade(Team t1, Team t2, int grade) {
+        int count1 = 0;
+        Student[] arr1 = t1.getStudents();
+        for (int i = 0; i < t1.getCount(); i++) {
+            if (arr1[i].getGrade() == grade) {
+                count1++;
+            }
+        }
+
+        int count2 = 0;
+        Student[] arr2 = t2.getStudents();
+        for (int i = 0; i < t2.getCount(); i++) {
+            if (arr2[i].getGrade() == grade) {
+                count2++;
+            }
+        }
+           return (count1 == count2) && (count1 >= 1);
+    }
+}
+
